@@ -1,0 +1,16 @@
+{
+  "name": "kbtu-campus-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KBTU Campus Store website with a PostgreSQL-backed product catalog",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_endpoints.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
