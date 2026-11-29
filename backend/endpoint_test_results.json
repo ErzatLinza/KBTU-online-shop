@@ -1,0 +1,190 @@
+{
+  "date": "2026-11-26",
+  "source": "is_online_shop2.zip/server.js",
+  "environment": "Node.js 22, in-process mocked PostgreSQL pool; no real database",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "tests": [
+    {
+      "number": 1,
+      "name": "База доступна",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 2,
+      "name": "Ошибка подключения к БД",
+      "method": "GET",
+      "endpoint": "/api/health",
+      "expected_status": 503,
+      "actual_status": 503,
+      "result": "PASS"
+    },
+    {
+      "number": 3,
+      "name": "Список пяти категорий",
+      "method": "GET",
+      "endpoint": "/api/categories",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 4,
+      "name": "Каталог товаров",
+      "method": "GET",
+      "endpoint": "/api/products",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 5,
+      "name": "Список заказов",
+      "method": "GET",
+      "endpoint": "/api/orders",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 6,
+      "name": "Добавление товара",
+      "method": "POST",
+      "endpoint": "/api/products",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "PASS"
+    },
+    {
+      "number": 7,
+      "name": "Товар с отрицательной ценой",
+      "method": "POST",
+      "endpoint": "/api/products",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS"
+    },
+    {
+      "number": 8,
+      "name": "Неизвестная категория",
+      "method": "POST",
+      "endpoint": "/api/products",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS"
+    },
+    {
+      "number": 9,
+      "name": "Увеличение остатков",
+      "method": "PATCH",
+      "endpoint": "/api/products/:id/stock",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 10,
+      "name": "Уменьшение остатков",
+      "method": "PATCH",
+      "endpoint": "/api/products/:id/stock",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 11,
+      "name": "Запрещённое изменение +3",
+      "method": "PATCH",
+      "endpoint": "/api/products/:id/stock",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS"
+    },
+    {
+      "number": 12,
+      "name": "Нельзя уйти в минус по складу",
+      "method": "PATCH",
+      "endpoint": "/api/products/:id/stock",
+      "expected_status": 409,
+      "actual_status": 409,
+      "result": "PASS"
+    },
+    {
+      "number": 13,
+      "name": "Статус Pending на Paid",
+      "method": "PATCH",
+      "endpoint": "/api/orders/:id/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 14,
+      "name": "Статус Paid на Shipped",
+      "method": "PATCH",
+      "endpoint": "/api/orders/:id/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 15,
+      "name": "Статус Shipped на Delivered",
+      "method": "PATCH",
+      "endpoint": "/api/orders/:id/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "result": "PASS"
+    },
+    {
+      "number": 16,
+      "name": "Неправильный статус",
+      "method": "PATCH",
+      "endpoint": "/api/orders/:id/status",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS"
+    },
+    {
+      "number": 17,
+      "name": "Несуществующий заказ",
+      "method": "PATCH",
+      "endpoint": "/api/orders/:id/status",
+      "expected_status": 404,
+      "actual_status": 404,
+      "result": "PASS"
+    },
+    {
+      "number": 18,
+      "name": "Неверный email в заказе",
+      "method": "POST",
+      "endpoint": "/api/orders",
+      "expected_status": 400,
+      "actual_status": 400,
+      "result": "PASS"
+    },
+    {
+      "number": 19,
+      "name": "Недостаточно товара для заказа",
+      "method": "POST",
+      "endpoint": "/api/orders",
+      "expected_status": 409,
+      "actual_status": 409,
+      "result": "PASS"
+    },
+    {
+      "number": 20,
+      "name": "Заказ успешно создан и склад обновлён",
+      "method": "POST",
+      "endpoint": "/api/orders",
+      "expected_status": 201,
+      "actual_status": 201,
+      "result": "PASS"
+    }
+  ]
+}

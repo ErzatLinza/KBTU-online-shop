@@ -1,0 +1,21 @@
+﻿№,Тест,Метод,Endpoint,Ожидаемый HTTP,Полученный HTTP,Результат
+1,База доступна,GET,/api/health,200,200,PASS
+2,Ошибка подключения к БД,GET,/api/health,503,503,PASS
+3,Список пяти категорий,GET,/api/categories,200,200,PASS
+4,Каталог товаров,GET,/api/products,200,200,PASS
+5,Список заказов,GET,/api/orders,200,200,PASS
+6,Добавление товара,POST,/api/products,201,201,PASS
+7,Товар с отрицательной ценой,POST,/api/products,400,400,PASS
+8,Неизвестная категория,POST,/api/products,400,400,PASS
+9,Увеличение остатков,PATCH,/api/products/:id/stock,200,200,PASS
+10,Уменьшение остатков,PATCH,/api/products/:id/stock,200,200,PASS
+11,Запрещённое изменение +3,PATCH,/api/products/:id/stock,400,400,PASS
+12,Нельзя уйти в минус по складу,PATCH,/api/products/:id/stock,409,409,PASS
+13,Статус Pending на Paid,PATCH,/api/orders/:id/status,200,200,PASS
+14,Статус Paid на Shipped,PATCH,/api/orders/:id/status,200,200,PASS
+15,Статус Shipped на Delivered,PATCH,/api/orders/:id/status,200,200,PASS
+16,Неправильный статус,PATCH,/api/orders/:id/status,400,400,PASS
+17,Несуществующий заказ,PATCH,/api/orders/:id/status,404,404,PASS
+18,Неверный email в заказе,POST,/api/orders,400,400,PASS
+19,Недостаточно товара для заказа,POST,/api/orders,409,409,PASS
+20,Заказ успешно создан и склад обновлён,POST,/api/orders,201,201,PASS
